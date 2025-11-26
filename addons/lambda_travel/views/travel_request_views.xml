@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_lambda_travel_form" model="ir.ui.view">
+    <field name="name">lambda.travel.request.form</field>
+    <field name="model">lambda.travel.request</field>
+    <field name="arch" type="xml">
+      <form string="Demande de déplacement">
+         <header>
+          <!-- Boutons protégés par groupes et conditions Odoo17 -->
+          <button name="action_submit" type="object" string="Soumettre"
+                  groups="lambda_travel.group_lambda_employee"
+                  invisible="state != 'draft'"/>
+          <button name="action_manager_approve" type="object" string="Approuver"
+                  groups="lambda_travel.group_lambda_manager"
+                  invisible="state != 'to_manager'"/>
+          <button name="action_reject" type="object" string="Refuser"
+                  groups="lambda_travel.group_lambda_manager,lambda_travel.group_lambda_daf"
+                  invisible="state not in ('to_manager','approved','daf')"/>
+          <button name="action_daf_process" type="object" string="Prendre en charge"
+                  groups="lambda_travel.group_lambda_daf"
+                  invisible="state != 'approved'"/>
+          <button name="action_done" type="object" string="Marquer réalisé"
+                  groups="lambda_travel.group_lambda_daf,lambda_travel.group_lambda_employee"
+                  invisible="state != 'daf'"/>
+          <field name="state" widget="statusbar"
+                 statusbar_visible="draft,to_manager,approved,daf,done,rejected"/>
+        </header>
+
+
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="name" readonly="1"/></h1>
+          </div>
+
+          <group>
+            <group>
+              <field name="employee_id"/>
+              <field name="start_date"/>
+              <field name="end_date"/>
+              <field name="nb_days" readonly="1"/>
+            </group>
+            <group>
+              <field name="country_id" options="{'no_create': True}"/>
+              <field name="city"/>
+              <field name="distance_km"/>
+              <field name="amount_total" readonly="1"/>
+            </group>
+          </group>
+
+          <group string="Transport">
+            <field name="transport_mode" widget="radio"/>
+            <field name="flight_class"/>
+            <field name="vehicle_id"/>
+          </group>
+
+          <group string="Pièces Jointes">
+            <field name="order_attachment_ids" widget="many2many_tags" options="{'no_create': True}"/>
+          </group>
+
+          <notebook>
+            <page string="Notes">
+              <field name="note"/>
+            </page>
+            <page string="Historique d'approbation">
+              <field name="approval_ids" readonly="1">
+                <list>
+                  <field name="date"/>
+                  <field name="actor_id"/>
+                  <field name="action"/>
+                  <field name="comment"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+
+        <div class="oe_chatter">
+          <field name="message_follower_ids"/>
+          <field name="activity_ids"/>
+          <field name="message_ids"/>
+        </div>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_lambda_travel_tree" model="ir.ui.view">
+    <field name="name">lambda.travel.request.list</field>
+    <field name="model">lambda.travel.request</field>
+    <field name="arch" type="xml">
+      <list string="Demandes de déplacement">
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="start_date"/>
+        <field name="end_date"/>
+        <field name="country_id"/>
+        <field name="nb_days"/>
+        <field name="amount_total"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_lambda_travel" model="ir.actions.act_window">
+    <field name="name">Demandes de déplacement</field>
+    <field name="res_model">lambda.travel.request</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_lambda_root" name="Lambda" sequence="50"/>
+  <menuitem id="menu_lambda_travel" name="Déplacements" parent="menu_lambda_root" action="action_lambda_travel"/>
+</odoo>

@@ -1,0 +1,27 @@
+/* layout_fix.css — limiter la taille des panneaux pour éviter de pousser le form hors écran */
+.o_form_sheet {
+  /* s'assure que le container principal peut scroller si besoin */
+  max-height: calc(100vh - 160px); /* ajuste la valeur selon header */
+  overflow: auto;
+}
+
+/* limiter les one2many / listes longues dans le form */
+.o_form_sheet .o_list_view, 
+.o_form_sheet .o_one2many_list, 
+.o_form_sheet .o_notebook, 
+.o_form_sheet .o_field_many2manytags,
+.o_form_sheet .o_field_many2many_binary {
+  max-height: 42vh;
+  overflow: auto;
+}
+
+/* chatter: éviter qu'il prenne tout l'espace */
+.o_form_sheet .oe_chatter, .o_chatter {
+  max-height: 38vh;
+  overflow: auto;
+}
+
+/* volet latéral (si présent) — réduire sa largeur minimale */
+.o_sidebar {
+  min-width: 48px;
+}

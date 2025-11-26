@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Formulaire de configuration -->
+  <record id="view_lambda_travel_config_form" model="ir.ui.view">
+    <field name="name">lambda.travel.config.form</field>
+    <field name="model">lambda.travel.config</field>
+    <field name="arch" type="xml">
+      <form string="Configuration - Lambda Travel">
+        <sheet>
+          <group>
+            <field name="name" readonly="1"/>
+          </group>
+          <group>
+            <field name="national_rate"/>
+            <field name="international_rate"/>
+          </group>
+          <group>
+            <field name="plane_min_distance"/>
+            <field name="plane_business_distance"/>
+          </group>
+          <group>
+            <field name="national_country_ids" widget="many2many_tags"
+                   options="{'no_create': True}" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Liste / list (remplace 'tree' par 'list' pour Odoo 19) -->
+  <record id="view_lambda_travel_config_tree" model="ir.ui.view">
+    <field name="name">lambda.travel.config.tree</field>
+    <field name="model">lambda.travel.config</field>
+    <field name="arch" type="xml">
+      <list string="Configurations Lambda Travel">
+        <field name="name"/>
+        <field name="national_rate"/>
+        <field name="international_rate"/>
+        <field name="plane_min_distance"/>
+        <field name="plane_business_distance"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Action pour accéder à la configuration -->
+  <record id="action_lambda_travel_config" model="ir.actions.act_window">
+    <field name="name">Configuration Lambda Travel</field>
+    <field name="res_model">lambda.travel.config</field>
+    <field name="view_mode">form,list</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Configuration des taux et règles de déplacement.
+      </p>
+    </field>
+  </record>
+
+  <!-- Menu réservé à la DAF (sous menu principal Lambda) -->
+  <menuitem id="menu_lambda_config"
+            name="Configuration"
+            parent="menu_lambda_root"
+            action="action_lambda_travel_config"
+            sequence="90"/>
+</odoo>

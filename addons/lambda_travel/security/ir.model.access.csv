@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_travel_request_employee,lambda.travel.request.employee,model_lambda_travel_request,lambda_travel.group_lambda_employee,1,1,1,0
+access_travel_request_manager,lambda.travel.request.manager,model_lambda_travel_request,lambda_travel.group_lambda_manager,1,1,1,0
+access_travel_request_daf,lambda.travel.request.daf,model_lambda_travel_request,lambda_travel.group_lambda_daf,1,1,1,1
+
+access_travel_config_employee,lambda.travel.config.employee,model_lambda_travel_config,lambda_travel.group_lambda_employee,1,0,0,0
+access_travel_config_daf,lambda.travel.config.daf,model_lambda_travel_config,lambda_travel.group_lambda_daf,1,1,1,1
+
+access_travel_approval_all,lambda.travel.approval.all,model_lambda_travel_approval,lambda_travel.group_lambda_employee,1,0,1,0

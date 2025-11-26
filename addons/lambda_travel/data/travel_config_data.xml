@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="0">
+    <record id="lambda_travel_config_default" model="lambda.travel.config">
+      <field name="name">Configuration Principale</field>
+      <field name="national_rate">700.0</field>
+      <field name="international_rate">1500.0</field>
+      <field name="plane_min_distance">500</field>
+      <field name="plane_business_distance">6000</field>
+      <!-- National countries left empty by default; configure via UI si besoin -->
+    </record>
+  </data>
+</odoo>

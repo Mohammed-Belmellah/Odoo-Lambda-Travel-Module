@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="rule_travel_request_employee" model="ir.rule">
+            <field name="name">Demandes de déplacement Employé</field>
+            <field name="model_id" ref="model_lambda_travel_request"/>
+            <field name="groups" eval="[(4, ref('lambda_travel.group_lambda_employee'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_travel_request_manager" model="ir.rule">
+            <field name="name">Demandes de déplacement Manager</field>
+            <field name="model_id" ref="model_lambda_travel_request"/>
+            <field name="groups" eval="[(4, ref('lambda_travel.group_lambda_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_travel_request_daf" model="ir.rule">
+            <field name="name">Demandes de déplacement DAF</field>
+            <field name="model_id" ref="model_lambda_travel_request"/>
+            <field name="groups" eval="[(4, ref('lambda_travel.group_lambda_daf'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

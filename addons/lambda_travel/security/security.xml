@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="group_lambda_employee" model="res.groups">
+            <field name="name">Déplacements : Employé</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">L'utilisateur peut créer et voir ses propres demandes de déplacement.</field>
+        </record>
+
+        <record id="group_lambda_manager" model="res.groups">
+            <field name="name">Déplacements : Manager</field>
+            <field name="implied_ids" eval="[(4, ref('group_lambda_employee'))]"/>
+            <field name="comment">L'utilisateur peut valider les demandes de son équipe.</field>
+        </record>
+
+        <record id="group_lambda_daf" model="res.groups">
+            <field name="name">Déplacements : DAF</field>
+            <field name="implied_ids" eval="[(4, ref('group_lambda_employee'))]"/>
+            <field name="comment">L'utilisateur peut traiter les demandes validées et configurer le module.</field>
+        </record>
+    </data>
+</odoo>
